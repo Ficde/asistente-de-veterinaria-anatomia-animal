@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Anatomía Animal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de anatomía, tipos de anatomía y vertebrados, sistemas nervioso y urinario.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Errores frecuentes, dirección de la orina, sinapsis química, variaciones entre especies.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos clínicos de vejiga distendida, obstrucción urinaria, ojo y anexos, campo visual y riñones.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Repaso aplicado de rutas urinarias, componentes nerviosos, sinapsis, ojo clínico y ubicación renal.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+      // ===== ACTIVIDADES: MÓDULO – ANATOMÍA (PDF) =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Definición y ramas de la anatomía',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La anatomía estudia forma, disposición y estructura de tejidos y órganos del cuerpo', color: 'green' },
+        { text: 'El término anatomía se relaciona con “corte, disección, separación”', color: 'green' },
+        { text: 'La anatomía solo se ocupa de animales adultos, no de etapas como embrión o feto', color: 'red' },
+        { text: 'La anatomía veterinaria estudia especies domesticadas y útiles para el hombre', color: 'green' }
+      ],
+      tutor: 'Pensá en anatomía como base para entender cómo está organizado el cuerpo animal.',
+      explanation: 'El manual define anatomía como la rama que estudia forma, disposición y estructura, vinculándola al término griego “corte, disección, separación” y a ramas como anatomía veterinaria.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Ramas',
+      title: 'Ramas de la anatomía',
+      instruction: 'Selecciona ramas de la anatomía descritas en el texto.',
+      items: [
+        { text: 'Anatomía macroscópica (estructuras visibles sin instrumentos ópticos)', correct: true },
+        { text: 'Anatomía microscópica (emplea instrumentos ópticos)', correct: true },
+        { text: 'Anatomía comparada (varias especies para ver similitudes/diferencias)', correct: true },
+        { text: 'Anatomía especial (estudia una sola especie)', correct: true }
+      ],
+      tutor: 'Identificá qué tipo de anatomía estás usando cada vez que estudiás un caso.',
+      explanation: 'Se describen varias ramas: macroscópica, microscópica, comparada, especial, embriología y ultraestructural.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Especies',
+      title: 'Reino animal y vertebrados',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Los animales se alimentan de plantas o de otros animales', color: 'green' },
+        { text: 'Los animales se relacionan con el exterior mediante movimientos y órganos de los sentidos', color: 'green' },
+        { text: 'Los vertebrados incluyen mamíferos, aves, reptiles, peces y anfibios', color: 'green' },
+        { text: 'Invertebrados solo pueden ser peces y anfibios', color: 'red' }
+      ],
+      tutor: 'Ubicá siempre primero si el animal es vertebrado o invertebrado.',
+      explanation: 'La introducción resume características del reino animal y clasifica vertebrados e invertebrados (moluscos, artrópodos, gusanos, etc.).'
+    },
+    {
+      type: 'checklist',
+      badge: 'Esplacnología',
+      title: 'Sistemas incluidos en la esplacnología',
+      instruction: 'Selecciona los sistemas que se estudian dentro de la esplacnología.',
+      items: [
+        { text: 'Sistema digestivo', correct: true },
+        { text: 'Sistema respiratorio', correct: true },
+        { text: 'Sistema urinario', correct: true },
+        { text: 'Sistema reproductor (macho y hembra)', correct: true }
+      ],
+      tutor: 'Esplacnología = estudio global de los órganos de las cavidades.',
+      explanation: 'El texto señala que órganos digestivos, respiratorios, urinarios y reproductores constituyen sistemas estudiados por la esplacnología.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Digestivo',
+      title: 'Funciones del sistema digestivo',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Libera nutrientes de los alimentos en la luz gastrointestinal', color: 'green' },
+        { text: 'Permite la absorción y metabolismo de nutrientes', color: 'green' },
+        { text: 'Solo almacena alimento sin modificarlo', color: 'red' },
+        { text: 'Transforma el alimento en bolo alimenticio mediante masticación e insalivación', color: 'green' }
+      ],
+      tutor: 'Pensá el tracto digestivo como una “línea de procesamiento” de nutrientes.',
+      explanation: 'Se describe cómo el sistema digestivo adapta, reduce y mezcla el alimento para facilitar la digestión y absorción.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Saliva y estómago',
+      title: 'Funciones de secreción salival y gástrica',
+      instruction: 'Selecciona funciones mencionadas en el manual.',
+      items: [
+        { text: 'Lubricar y humedecer la cavidad bucal', correct: true },
+        { text: 'Formar el bolo alimenticio', correct: true },
+        { text: 'Iniciar la digestión de proteínas con ácido y pepsina', correct: true },
+        { text: 'Proteger la mucosa gástrica mediante moco', correct: true }
+      ],
+      tutor: 'Uní siempre “qué se secreta” con “para qué sirve”.',
+      explanation: 'El texto detalla que la saliva permite formar el bolo y que la secreción gástrica inicia digestión proteica y protege contra el medio ácido.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Respiratorio',
+      title: 'Funciones del sistema respiratorio',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Realiza intercambio de O2 y CO2 entre aire alveolar y capilares sanguíneos', color: 'green' },
+        { text: 'Participa en la regulación del pH', color: 'green' },
+        { text: 'Elimina sustancias nocivas que entran al organismo', color: 'green' },
+        { text: 'No tiene relación con los mecanismos de defensa', color: 'red' }
+      ],
+      tutor: 'Recordá siempre que respirar no es solo “entrar aire”, sino también regular el medio interno.',
+      explanation: 'La sección de sistema respiratorio menciona intercambio gaseoso, regulación de pH, defensa y eliminación de sustancias.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Genital',
+      title: 'Componentes del aparato genital del macho',
+      instruction: 'Selecciona las estructuras descritas para el aparato genital del macho.',
+      items: [
+        { text: 'Testículos', correct: true },
+        { text: 'Conductos genitales', correct: true },
+        { text: 'Glándulas accesorias', correct: true },
+        { text: 'Pene', correct: true }
+      ],
+      tutor: 'Pensá siempre en producción, transporte, complemento y depósito del semen.',
+      explanation: 'El manual divide el aparato genital masculino en testículos, conductos, glándulas accesorias y pene.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Urinario',
+      title: 'Funciones del sistema urinario',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Los riñones elaboran orina y regulan volumen de líquidos corporales', color: 'green' },
+        { text: 'Mantienen la concentración de solutos y equilibrio ácido-base', color: 'green' },
+        { text: 'Solo almacenan sangre sin filtrarla', color: 'red' },
+        { text: 'Eliminan productos finales del metabolismo y sustancias extrañas', color: 'green' }
+      ],
+      tutor: 'Pensá en el riñón como “filtro regulador” del medio interno.',
+      explanation: 'La unidad de sistema urinario resume las funciones excretoras y reguladoras de los riñones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Circulatorio y nervioso',
+      title: 'Sistemas circulatorio y nervioso',
+      instruction: 'Selecciona enunciados correctos.',
+      items: [
+        { text: 'El corazón actúa como “bomba” en un sistema cerrado', correct: true },
+        { text: 'Hay circulación menor (pulmonar) y mayor (sistémica)', correct: true },
+        { text: 'El SNC está compuesto por encéfalo y médula espinal', correct: true },
+        { text: 'El SNP incluye pares craneales y nervios espinales', correct: true }
+      ],
+      tutor: 'Conectá cada estructura con su circuito o territorio de acción.',
+      explanation: 'El manual explica los dos circuitos vasculares y la división del sistema nervioso en SNC, SNP y SNA.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Ramas',
+      title: 'Sentido de las distintas ramas de la anatomía',
+      instruction: 'Explica por qué es útil diferenciar entre anatomía macroscópica, microscópica, comparada y especial en la práctica veterinaria.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('macro') || v.includes('simple vista')) &&
+          (v.includes('micro') || v.includes('microscop')) &&
+          (v.includes('compar') || v.includes('especie')) &&
+          (v.includes('practic') || v.includes('clin') || v.includes('diagn'))
+        );
+      },
+      tutor: 'Mostrá al menos un ejemplo clínico para cada tipo (imagen, histología, comparación entre especies).',
+      explanation: 'El texto describe varias ramas anatómicas y sugiere que aportan diferentes niveles de detalle y comparación entre especies.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Digestivo',
+      title: 'Procesamiento del alimento',
+      instruction: 'Selecciona afirmaciones correctas sobre el procesamiento del alimento.',
+      items: [
+        { text: 'El bolo alimenticio se forma por masticación e insalivación', correct: true },
+        { text: 'El estómago mezcla alimento con secreción gástrica y almacena contenido', correct: true },
+        { text: 'El intestino delgado realiza la mayor parte de digestión y absorción', correct: true },
+        { text: 'El intestino grueso reabsorbe agua y fermenta material no digerido', correct: true }
+      ],
+      tutor: 'Pensá en cada segmento como una “estación” con funciones específicas.',
+      explanation: 'El manual diferencia funciones de boca, estómago, intestino delgado e intestino grueso en la digestión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ayuno',
+      title: 'Ayuno, reservas y muerte celular',
+      instruction: 'Marca en verde las afirmaciones coherentes con el texto.',
+      items: [
+        { text: 'Los animales alternan periodos de ingesta y de ayuno', color: 'green' },
+        { text: 'Existen depósitos corporales de nutrientes que se reconstituyen con la ingesta', color: 'green' },
+        { text: 'Una interrupción repentina del aporte de nutrientes puede llevar a muerte celular', color: 'green' },
+        { text: 'La vida del animal no depende del aporte continuo a los tejidos', color: 'red' }
+      ],
+      tutor: 'Relacioná reservas (grasa, glucógeno) con supervivencia durante el ayuno.',
+      explanation: 'El texto explica la lógica de almacenes corporales y la necesidad de aporte continuo de nutrientes para la vida celular.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Ciclos y tipos de respiración',
+      instruction: 'Selecciona enunciados correctos según el sistema respiratorio descrito.',
+      items: [
+        { text: 'La inspiración en reposo es un proceso activo con contracción del diafragma e intercostales', correct: true },
+        { text: 'La espiración en reposo es mayormente pasiva', correct: true },
+        { text: 'La espiración activa puede aparecer en ejercicio o patología respiratoria', correct: true },
+        { text: 'La frecuencia respiratoria es igual en todas las especies y no depende de la edad', correct: false }
+      ],
+      tutor: 'Diferenciá bien qué parte del ciclo requiere trabajo muscular extra.',
+      explanation: 'El manual detalla inspiración, espiración, respiración costal/abdominal y factores que modifican la frecuencia respiratoria.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Genital',
+      title: 'Funciones del aparato genital',
+      instruction: 'Marca en verde las asociaciones correctas.',
+      items: [
+        { text: 'Los testículos producen espermatozoides y hormonas masculinas', color: 'green' },
+        { text: 'Los conductos genitales solo producen hormonas', color: 'red' },
+        { text: 'Las glándulas accesorias complementan la composición del esperma', color: 'green' },
+        { text: 'El pene deposita el semen en el aparato genital de la hembra', color: 'green' }
+      ],
+      tutor: 'Conectá cada estructura con su rol en reproducción.',
+      explanation: 'La descripción del aparato genital masculino asigna funciones excretoras y endocrinas a testículos y de conducción y complemento a los demás componentes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Urinario',
+      title: 'Nefrona y formación de orina',
+      instruction: 'Selecciona afirmaciones correctas sobre la nefrona.',
+      items: [
+        { text: 'La nefrona es la unidad funcional del riñón', correct: true },
+        { text: 'Incluye un glomérulo donde se filtra el plasma', correct: true },
+        { text: 'El sistema tubular convierte el filtrado en orina', correct: true },
+        { text: 'La nefrona solo almacena orina sin modificarla', correct: false }
+      ],
+      tutor: 'Seguí el recorrido: filtrado glomerular → túbulo proximal → Asa de Henle → porción distal.',
+      explanation: 'El manual describe componentes de la nefrona y cómo el filtrado se transforma en orina camino a la pelvis renal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Circulación',
+      title: 'Circuitos circulatorios',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'La circulación menor lleva sangre del corazón a los pulmones y de vuelta', color: 'green' },
+        { text: 'La circulación mayor lleva sangre oxigenada a todos los tejidos', color: 'green' },
+        { text: 'Aproximadamente 84% de la sangre está en la circulación mayor', color: 'green' },
+        { text: 'El corazón contiene cerca del 50% de la sangre en reposo', color: 'red' }
+      ],
+      tutor: 'Visualizá siempre ambos circuitos como lazos conectados por el corazón.',
+      explanation: 'El sistema vascular se describe como dos circuitos, con distribución porcentual de la sangre entre ellos y el corazón.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Sist. nervioso',
+      title: 'Divisiones del sistema nervioso',
+      instruction: 'Selecciona divisiones del sistema nervioso mencionadas en el texto.',
+      items: [
+        { text: 'Sistema nervioso central (SNC)', correct: true },
+        { text: 'Sistema nervioso periférico (SNP)', correct: true },
+        { text: 'Sistema nervioso autónomo (SNA)', correct: true },
+        { text: 'Sistema nervioso “digestivo” como sistema independiente', correct: false }
+      ],
+      tutor: 'Asociá cada división con sus estructuras (encéfalo, médula, pares craneales, nervios viscerales).',
+      explanation: 'El manual divide el sistema nervioso en SNC, SNP y SNA, asignando a este último la regulación de estructuras viscerales involuntarias.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Regiones',
+      title: 'Términos de posición en cuadrúpedos',
+      instruction: 'Marca en verde las definiciones correctas.',
+      items: [
+        { text: 'Dorsal: estructuras del lomo, cabeza y cola', color: 'green' },
+        { text: 'Ventral: estructuras del vientre', color: 'green' },
+        { text: 'Craneal: hacia la cabeza; caudal: hacia la cola', color: 'green' },
+        { text: 'Medial: más cerca del plano medio que divide el cuerpo en dos mitades', color: 'green' }
+      ],
+      tutor: 'Imaginá el plano medio y orientá el resto de términos a partir de él.',
+      explanation: 'La unidad de regiones anatómicas define términos como dorsal, ventral, craneal, caudal, medial y lateral.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Tejidos',
+      title: 'Tipos de tejido y funciones',
+      instruction: 'Selecciona correspondencias correctas.',
+      items: [
+        { text: 'Tejido muscular: capacidad de contracción', correct: true },
+        { text: 'Tejido epitelial: recubre superficies y cavidades', correct: true },
+        { text: 'Tejido nervioso: capacidad de conducción', correct: true },
+        { text: 'Tejido conectivo: conecta o separa estructuras', correct: true }
+      ],
+      tutor: 'Tomá cada tipo de tejido como “material básico” de diferentes órganos.',
+      explanation: 'El texto lista tejido muscular, epitelial, nervioso, conectivo y líquidos corporales, con sus funciones principales.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Digestivo',
+      title: 'Trastorno digestivo y motilidad',
+      instruction: 'Un perro presenta vómitos y retraso en el vaciamiento gástrico. Explica cómo la motilidad gástrica normal participa en el almacenamiento y mezcla del alimento y qué podría alterarse en este caso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('almacen') || v.includes('recepci') || v.includes('proximal')) &&
+          (v.includes('mezcl') || v.includes('distal') || v.includes('jugo')) &&
+          (v.includes('motil') || v.includes('movim') || v.includes('vaciam'))
+        );
+      },
+      tutor: 'Incluí zona proximal (almacenamiento) y distal (mezcla con jugo gástrico).',
+      explanation: 'El manual describe funciones de la zona proximal y distal del estómago y su papel en motilidad y vaciamiento.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ayuno',
+      title: 'Animal en ayuno prolongado',
+      instruction: 'Un animal lleva varias horas de ayuno. Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Depende de depósitos corporales de nutrientes para sostener funciones', color: 'green' },
+        { text: 'Si se interrumpe repentinamente el aporte, puede haber muerte celular', color: 'green' },
+        { text: 'El organismo no necesita suministro continuo a los tejidos', color: 'red' },
+        { text: 'Los depósitos se reconstituyen con la siguiente ingesta de alimento', color: 'green' }
+      ],
+      tutor: 'Pensá en depósitos como “buffer” entre comidas.',
+      explanation: 'El texto explica cómo depósitos se recargan con la ingesta y sostienen el aporte entre comidas.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Respiratorio',
+      title: 'Cambios en frecuencia respiratoria',
+      instruction: 'Selecciona factores que, según el texto, pueden modificar la frecuencia respiratoria en animales domésticos.',
+      items: [
+        { text: 'Especie y talla', correct: true },
+        { text: 'Edad', correct: true },
+        { text: 'Temperatura ambiental', correct: true },
+        { text: 'Ejercicio y gestación', correct: true }
+      ],
+      tutor: 'Recordá que la frecuencia respiratoria no es un número fijo para todos.',
+      explanation: 'El sistema respiratorio se describe con énfasis en las variaciones de frecuencia respiratoria según especie y condiciones.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Genital',
+      title: 'Evaluación de aparato genital femenino',
+      instruction: 'En una revisión reproductiva, marca en verde lo que debe considerarse según el manual.',
+      items: [
+        { text: 'Estructura y función de ovarios como gónadas hormonales y germinales', color: 'green' },
+        { text: 'Trayecto de los oviductos entre ovarios y útero', color: 'green' },
+        { text: 'Cuernos uterinos, cuerpo y cérvix como partes del útero', color: 'green' },
+        { text: 'Ignorar variaciones de tamaño y forma entre especies', color: 'red' }
+      ],
+      tutor: 'Recorré la anatomía desde ovarios hasta vulva.',
+      explanation: 'El aparato genital femenino se detalla desde ovarios y oviductos hasta útero, vagina y vulva, destacando variaciones por especie.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Urinario',
+      title: 'Caso de insuficiencia renal',
+      instruction: 'Ante sospecha de insuficiencia renal, selecciona funciones que podrían estar comprometidas.',
+      items: [
+        { text: 'Mantenimiento de la concentración de solutos', correct: true },
+        { text: 'Regulación del equilibrio ácido-base', correct: true },
+        { text: 'Eliminación de productos finales del metabolismo', correct: true },
+        { text: 'Secreción de sustancias reguladoras como eritropoyetina', correct: true }
+      ],
+      tutor: 'Pensá en riñón como excretor y órgano endocrino a la vez.',
+      explanation: 'La unidad de sistema urinario incluye funciones excretoras y de secreción de sustancias reguladoras.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Circulación',
+      title: 'Interpretación de circulación menor y mayor',
+      instruction: 'En una cardiopatía, marcá en verde afirmaciones correctas sobre los circuitos.',
+      items: [
+        { text: 'La circulación menor lleva sangre desoxigenada a pulmones y vuelve oxigenada', color: 'green' },
+        { text: 'La circulación mayor reparte sangre oxigenada a tejidos', color: 'green' },
+        { text: 'Ambos circuitos dependen de la acción de bomba del corazón', color: 'green' },
+        { text: 'Solo la circulación menor es relevante en mamíferos', color: 'red' }
+      ],
+      tutor: 'Visualizá siempre lado derecho vs izquierdo del corazón.',
+      explanation: 'El texto describe la circulación menor (pulmonar) y mayor (sistémica) y su relación con el corazón.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Sist. nervioso',
+      title: 'Funciones del sistema nervioso',
+      instruction: 'Selecciona funciones del sistema nervioso según el manual.',
+      items: [
+        { text: 'Integrar estímulo-respuesta entre ambiente y organismo', correct: true },
+        { text: 'Coordinar sistemas corporales', correct: true },
+        { text: 'Controlar sistema endócrino e inmunológico', correct: true },
+        { text: 'Regir órganos de los sentidos', correct: true }
+      ],
+      tutor: 'Pensá el sistema nervioso como “central de coordinación”.',
+      explanation: 'La unidad de sistema nervioso enumera integración, coordinación y relación con sistemas endócrino e inmunitario.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Regiones',
+      title: 'Uso clínico de términos de posición',
+      instruction: 'En una descripción de lesión, marca en verde el uso correcto de términos.',
+      items: [
+        { text: 'Describir una herida en región dorsal del cuello de un perro', color: 'green' },
+        { text: 'Llamar “ventral” a una estructura sobre el lomo', color: 'red' },
+        { text: 'Hablar de la cara lateral del muslo', color: 'green' },
+        { text: 'Confundir craneal con caudal en miembros', color: 'red' }
+      ],
+      tutor: 'El lenguaje anatómico preciso evita confusiones en clínica.',
+      explanation: 'La unidad de regiones anatómicas enfatiza términos posicionales para describir estructuras y lesiones.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel',
+      title: 'Funciones de la piel y anexos',
+      instruction: 'Selecciona enunciados correctos sobre la piel.',
+      items: [
+        { text: 'Protege contra lesiones externas', correct: true },
+        { text: 'Participa en control de temperatura', correct: true },
+        { text: 'Permite reacción a estímulos gracias a terminaciones nerviosas', correct: true },
+        { text: 'Es igual de gruesa y flexible en todas las zonas del cuerpo', correct: false }
+      ],
+      tutor: 'Observá cómo grosor, pliegues y anexos varían según región y especie.',
+      explanation: 'La sección sobre piel describe funciones protectoras, termorregulación y variaciones de grosor y flexibilidad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Fascia y grasa',
+      title: 'Relevancia clínica de fascia y grasa',
+      instruction: 'En una cirugía, marca en verde enunciados correctos.',
+      items: [
+        { text: 'La fascia superficial permite el deslizamiento entre estructuras', color: 'green' },
+        { text: 'La fascia profunda es fibrosa, gruesa e importante para suturas', color: 'green' },
+        { text: 'Los depósitos de grasa no tienen implicancia en contorno ni reserva energética', color: 'red' },
+        { text: 'La grasa parda tiene funciones especiales en fetos, neonatos y animales que hibernan', color: 'green' }
+      ],
+      tutor: 'Tené presente cómo se comportan líquidos, infecciones y suturas en cada plano.',
+      explanation: 'El manual desarrolla fascia superficial y profunda, depósitos de grasa y grasa parda con implicancias clínicas.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Repaso',
+      title: 'Repaso de sistemas',
+      instruction: 'Selecciona los sistemas correctamente asociados con su función principal.',
+      items: [
+        { text: 'Digestivo: obtención y absorción de nutrientes', correct: true },
+        { text: 'Respiratorio: intercambio de gases O2/CO2', correct: true },
+        { text: 'Urinario: eliminación de productos de desecho y regulación del medio interno', correct: true },
+        { text: 'Circulatorio: distribución de sangre a todos los tejidos', correct: true }
+      ],
+      tutor: 'Usá esta actividad como cierre rápido de los sistemas troncales.',
+      explanation: 'El contenido del manual recorre la función principal de cada sistema anatómico descrito.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Orientación',
+      title: 'Aplicar términos de posición',
+      instruction: 'Marca en verde descripciones anatómicas bien formuladas.',
+      items: [
+        { text: '“Lesión en cara ventral del abdomen”', color: 'green' },
+        { text: '“Nódulo en región dorsal del tórax”', color: 'green' },
+        { text: '“Fractura en región craneal de la cabeza”', color: 'green' },
+        { text: '“Herida en aspecto caudal del hocico”', color: 'red' }
+      ],
+      tutor: 'Revisá siempre si el término coincide con la zona anatómica.',
+      explanation: 'La unidad de regiones aporta la terminología necesaria para describir correctamente hallazgos clínicos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Digestivo',
+      title: 'Camino del bolo alimenticio',
+      instruction: 'Selecciona pasos correctos en el recorrido del bolo según el texto.',
+      items: [
+        { text: 'Boca: aprehensión, masticación e insalivación', correct: true },
+        { text: 'Faringe y esófago: impulsan el bolo hacia el estómago', correct: true },
+        { text: 'Estómago: mezcla con jugo gástrico y almacena temporalmente', correct: true },
+        { text: 'Intestino delgado: digestión y absorción principales', correct: true }
+      ],
+      tutor: 'Pensá este recorrido cuando analices síntomas digestivos.',
+      explanation: 'El manual describe el tránsito del bolo y las funciones específicas de cada tramo del tubo digestivo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Respiratorio',
+      title: 'Reconocer patrón respiratorio',
+      instruction: 'Marca en verde patrones coherentes con respiración costal o abdominal.',
+      items: [
+        { text: 'Respiración costal: mayor movimiento de costillas e intercostales', color: 'green' },
+        { text: 'Respiración abdominal: predominio de músculos abdominales en inspiración', color: 'green' },
+        { text: 'Ambas se observan igual y no se distinguen en la práctica', color: 'red' },
+        { text: 'La respiración costal sólo existe en humanos', color: 'red' }
+      ],
+      tutor: 'Observá qué parte del cuerpo se mueve más en cada animal.',
+      explanation: 'La unidad de sistema respiratorio diferencia respiración costal y abdominal según músculos predominantes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Genital',
+      title: 'Checklist genital masculino',
+      instruction: 'Selecciona preguntas que deberías hacerte al revisar el aparato genital del macho.',
+      items: [
+        { text: '¿Se palpan correctamente ambos testículos?', correct: true },
+        { text: '¿Hay alteraciones en conductos o glándulas accesorias?', correct: true },
+        { text: '¿El pene puede exteriorizarse con normalidad?', correct: true },
+        { text: '¿Las estructuras coinciden con lo esperado para la especie?', correct: true }
+      ],
+      tutor: 'Usá la anatomía como guía para tu exploración clínica.',
+      explanation: 'El manual presenta los componentes del aparato genital masculino como referencia para la evaluación física.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Urinario',
+      title: 'Seguimiento de la orina',
+      instruction: 'Marca en verde la secuencia correcta desde la nefrona hasta la expulsión.',
+      items: [
+        { text: 'Glomérulo → túbulos → pelvis renal → uréter → vejiga → uretra', color: 'green' },
+        { text: 'Pelvis renal → uretra → vejiga', color: 'red' },
+        { text: 'Vejiga → uretra → exterior', color: 'green' },
+        { text: 'Nefrona → intestino delgado', color: 'red' }
+      ],
+      tutor: 'Trazá siempre el camino completo de la orina antes de interpretar síntomas.',
+      explanation: 'El sistema urinario se presenta desde la nefrona hasta el transporte de orina a vejiga y luego al exterior.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Circulatorio',
+      title: 'Componentes básicos del corazón',
+      instruction: 'Selecciona estructuras cardíacas principales descritas en el manual.',
+      items: [
+        { text: 'Aurículas', correct: true },
+        { text: 'Ventrículos', correct: true },
+        { text: 'Válvulas entre aurículas y ventrículos', correct: true },
+        { text: 'Grandes troncos arteriales que salen de los ventrículos', correct: true }
+      ],
+      tutor: 'Imaginá el corazón como una bomba de cuatro cavidades.',
+      explanation: 'El texto describe el corazón con dos aurículas, dos ventrículos, válvulas y troncos arteriales para ambos circuitos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'SNC / SNP',
+      title: 'Ubicar componentes nerviosos',
+      instruction: 'Marca en verde asignaciones correctas.',
+      items: [
+        { text: 'Encéfalo: dentro del cráneo, parte del SNC', color: 'green' },
+        { text: 'Médula espinal: dentro de la columna vertebral, parte del SNC', color: 'green' },
+        { text: 'Pares craneales y nervios espinales: parte del SNP', color: 'green' },
+        { text: 'SNA: regula vísceras autónomas', color: 'green' }
+      ],
+      tutor: 'Separá en tu mente “centro” (SNC) y “cables” (SNP/SNA).',
+      explanation: 'La unidad de sistema nervioso diferencia SNC, SNP y SNA y su relación con vísceras.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Piel y fascia',
+      title: 'Planos de disección práctica',
+      instruction: 'Selecciona planos de tejido que reconocerías en una disección básica.',
+      items: [
+        { text: 'Piel (epidermis + dermis)', correct: true },
+        { text: 'Fascia superficial subcutánea', correct: true },
+        { text: 'Fascia profunda unida a prominencias óseas', correct: true },
+        { text: 'Depósitos de grasa subcutánea', correct: true }
+      ],
+      tutor: 'Pensá en capas: piel → fascia superficial → grasa → fascia profunda → músculo.',
+      explanation: 'El texto detalla capas de piel, fascia y grasa, así como su importancia en disección y cirugía.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Sentido integral de la anatomía',
+      instruction: 'Marca en verde ideas que recogen el espíritu del módulo.',
+      items: [
+        { text: 'La anatomía organiza el conocimiento del cuerpo por sistemas y regiones', color: 'green' },
+        { text: 'Es base para comprender funciones y patologías en clínica veterinaria', color: 'green' },
+        { text: 'Es independiente y poco útil para la práctica profesional', color: 'red' },
+        { text: 'Integra niveles desde lo macroscópico hasta lo ultraestructural', color: 'green' }
+      ],
+      tutor: 'Usá la anatomía como mapa permanente cuando estudies otras disciplinas.',
+      explanation: 'La estructura del manual muestra una progresión por sistemas y regiones, conectando anatomía con función y clínica.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
