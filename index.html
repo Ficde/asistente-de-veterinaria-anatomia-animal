@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Anatomía Animal</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Anatomía Animal</div>
+            <div class="module-tag">Módulo: Anatomía Animal</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Conceptos básicos de anatomía, tipos de anatomía y vertebrados, sistemas nervioso y urinario.</div>
+                    <div class="block-desc">Definición de anatomía, clasificación animal, áreas de estudio, funciones del esqueleto, sistema renal, circulatorio, muscular y nervioso.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Errores frecuentes, dirección de la orina, sinapsis química, variaciones entre especies.</div>
+                    <div class="block-desc">Problemas en el parto, riesgos de ruptura vesical, atrofia muscular, contaminación respiratoria, peligros de la grasa renal y desincronización del celo.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Casos clínicos de vejiga distendida, obstrucción urinaria, ojo y anexos, campo visual y riñones.</div>
+                    <div class="block-desc">Casos de gestación, detección de sonidos, respuesta al frío, refracción visual, fases del ciclo estral y procesos de deglución.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Repaso aplicado de rutas urinarias, componentes nerviosos, sinapsis, ojo clínico y ubicación renal.</div>
+                    <div class="block-desc">Categorías articulares, cálculo de gestación, capas del corazón, vascularización, digestión, laringe, refracción, nefrona y tipos de SN.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,595 +514,552 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-      // ===== ACTIVIDADES: MÓDULO – ANATOMÍA (PDF) =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Conceptos',
-      title: 'Definición y ramas de la anatomía',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'La anatomía estudia forma, disposición y estructura de tejidos y órganos del cuerpo', color: 'green' },
-        { text: 'El término anatomía se relaciona con “corte, disección, separación”', color: 'green' },
-        { text: 'La anatomía solo se ocupa de animales adultos, no de etapas como embrión o feto', color: 'red' },
-        { text: 'La anatomía veterinaria estudia especies domesticadas y útiles para el hombre', color: 'green' }
-      ],
-      tutor: 'Pensá en anatomía como base para entender cómo está organizado el cuerpo animal.',
-      explanation: 'El manual define anatomía como la rama que estudia forma, disposición y estructura, vinculándola al término griego “corte, disección, separación” y a ramas como anatomía veterinaria.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Ramas',
-      title: 'Ramas de la anatomía',
-      instruction: 'Selecciona ramas de la anatomía descritas en el texto.',
-      items: [
-        { text: 'Anatomía macroscópica (estructuras visibles sin instrumentos ópticos)', correct: true },
-        { text: 'Anatomía microscópica (emplea instrumentos ópticos)', correct: true },
-        { text: 'Anatomía comparada (varias especies para ver similitudes/diferencias)', correct: true },
-        { text: 'Anatomía especial (estudia una sola especie)', correct: true }
-      ],
-      tutor: 'Identificá qué tipo de anatomía estás usando cada vez que estudiás un caso.',
-      explanation: 'Se describen varias ramas: macroscópica, microscópica, comparada, especial, embriología y ultraestructural.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Especies',
-      title: 'Reino animal y vertebrados',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Los animales se alimentan de plantas o de otros animales', color: 'green' },
-        { text: 'Los animales se relacionan con el exterior mediante movimientos y órganos de los sentidos', color: 'green' },
-        { text: 'Los vertebrados incluyen mamíferos, aves, reptiles, peces y anfibios', color: 'green' },
-        { text: 'Invertebrados solo pueden ser peces y anfibios', color: 'red' }
-      ],
-      tutor: 'Ubicá siempre primero si el animal es vertebrado o invertebrado.',
-      explanation: 'La introducción resume características del reino animal y clasifica vertebrados e invertebrados (moluscos, artrópodos, gusanos, etc.).'
-    },
-    {
-      type: 'checklist',
-      badge: 'Esplacnología',
-      title: 'Sistemas incluidos en la esplacnología',
-      instruction: 'Selecciona los sistemas que se estudian dentro de la esplacnología.',
-      items: [
-        { text: 'Sistema digestivo', correct: true },
-        { text: 'Sistema respiratorio', correct: true },
-        { text: 'Sistema urinario', correct: true },
-        { text: 'Sistema reproductor (macho y hembra)', correct: true }
-      ],
-      tutor: 'Esplacnología = estudio global de los órganos de las cavidades.',
-      explanation: 'El texto señala que órganos digestivos, respiratorios, urinarios y reproductores constituyen sistemas estudiados por la esplacnología.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Digestivo',
-      title: 'Funciones del sistema digestivo',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Libera nutrientes de los alimentos en la luz gastrointestinal', color: 'green' },
-        { text: 'Permite la absorción y metabolismo de nutrientes', color: 'green' },
-        { text: 'Solo almacena alimento sin modificarlo', color: 'red' },
-        { text: 'Transforma el alimento en bolo alimenticio mediante masticación e insalivación', color: 'green' }
-      ],
-      tutor: 'Pensá el tracto digestivo como una “línea de procesamiento” de nutrientes.',
-      explanation: 'Se describe cómo el sistema digestivo adapta, reduce y mezcla el alimento para facilitar la digestión y absorción.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Saliva y estómago',
-      title: 'Funciones de secreción salival y gástrica',
-      instruction: 'Selecciona funciones mencionadas en el manual.',
-      items: [
-        { text: 'Lubricar y humedecer la cavidad bucal', correct: true },
-        { text: 'Formar el bolo alimenticio', correct: true },
-        { text: 'Iniciar la digestión de proteínas con ácido y pepsina', correct: true },
-        { text: 'Proteger la mucosa gástrica mediante moco', correct: true }
-      ],
-      tutor: 'Uní siempre “qué se secreta” con “para qué sirve”.',
-      explanation: 'El texto detalla que la saliva permite formar el bolo y que la secreción gástrica inicia digestión proteica y protege contra el medio ácido.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Respiratorio',
-      title: 'Funciones del sistema respiratorio',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Realiza intercambio de O2 y CO2 entre aire alveolar y capilares sanguíneos', color: 'green' },
-        { text: 'Participa en la regulación del pH', color: 'green' },
-        { text: 'Elimina sustancias nocivas que entran al organismo', color: 'green' },
-        { text: 'No tiene relación con los mecanismos de defensa', color: 'red' }
-      ],
-      tutor: 'Recordá siempre que respirar no es solo “entrar aire”, sino también regular el medio interno.',
-      explanation: 'La sección de sistema respiratorio menciona intercambio gaseoso, regulación de pH, defensa y eliminación de sustancias.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Genital',
-      title: 'Componentes del aparato genital del macho',
-      instruction: 'Selecciona las estructuras descritas para el aparato genital del macho.',
-      items: [
-        { text: 'Testículos', correct: true },
-        { text: 'Conductos genitales', correct: true },
-        { text: 'Glándulas accesorias', correct: true },
-        { text: 'Pene', correct: true }
-      ],
-      tutor: 'Pensá siempre en producción, transporte, complemento y depósito del semen.',
-      explanation: 'El manual divide el aparato genital masculino en testículos, conductos, glándulas accesorias y pene.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Urinario',
-      title: 'Funciones del sistema urinario',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Los riñones elaboran orina y regulan volumen de líquidos corporales', color: 'green' },
-        { text: 'Mantienen la concentración de solutos y equilibrio ácido-base', color: 'green' },
-        { text: 'Solo almacenan sangre sin filtrarla', color: 'red' },
-        { text: 'Eliminan productos finales del metabolismo y sustancias extrañas', color: 'green' }
-      ],
-      tutor: 'Pensá en el riñón como “filtro regulador” del medio interno.',
-      explanation: 'La unidad de sistema urinario resume las funciones excretoras y reguladoras de los riñones.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Circulatorio y nervioso',
-      title: 'Sistemas circulatorio y nervioso',
-      instruction: 'Selecciona enunciados correctos.',
-      items: [
-        { text: 'El corazón actúa como “bomba” en un sistema cerrado', correct: true },
-        { text: 'Hay circulación menor (pulmonar) y mayor (sistémica)', correct: true },
-        { text: 'El SNC está compuesto por encéfalo y médula espinal', correct: true },
-        { text: 'El SNP incluye pares craneales y nervios espinales', correct: true }
-      ],
-      tutor: 'Conectá cada estructura con su circuito o territorio de acción.',
-      explanation: 'El manual explica los dos circuitos vasculares y la división del sistema nervioso en SNC, SNP y SNA.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Ramas',
-      title: 'Sentido de las distintas ramas de la anatomía',
-      instruction: 'Explica por qué es útil diferenciar entre anatomía macroscópica, microscópica, comparada y especial en la práctica veterinaria.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('macro') || v.includes('simple vista')) &&
-          (v.includes('micro') || v.includes('microscop')) &&
-          (v.includes('compar') || v.includes('especie')) &&
-          (v.includes('practic') || v.includes('clin') || v.includes('diagn'))
-        );
-      },
-      tutor: 'Mostrá al menos un ejemplo clínico para cada tipo (imagen, histología, comparación entre especies).',
-      explanation: 'El texto describe varias ramas anatómicas y sugiere que aportan diferentes niveles de detalle y comparación entre especies.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Digestivo',
-      title: 'Procesamiento del alimento',
-      instruction: 'Selecciona afirmaciones correctas sobre el procesamiento del alimento.',
-      items: [
-        { text: 'El bolo alimenticio se forma por masticación e insalivación', correct: true },
-        { text: 'El estómago mezcla alimento con secreción gástrica y almacena contenido', correct: true },
-        { text: 'El intestino delgado realiza la mayor parte de digestión y absorción', correct: true },
-        { text: 'El intestino grueso reabsorbe agua y fermenta material no digerido', correct: true }
-      ],
-      tutor: 'Pensá en cada segmento como una “estación” con funciones específicas.',
-      explanation: 'El manual diferencia funciones de boca, estómago, intestino delgado e intestino grueso en la digestión.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Ayuno',
-      title: 'Ayuno, reservas y muerte celular',
-      instruction: 'Marca en verde las afirmaciones coherentes con el texto.',
-      items: [
-        { text: 'Los animales alternan periodos de ingesta y de ayuno', color: 'green' },
-        { text: 'Existen depósitos corporales de nutrientes que se reconstituyen con la ingesta', color: 'green' },
-        { text: 'Una interrupción repentina del aporte de nutrientes puede llevar a muerte celular', color: 'green' },
-        { text: 'La vida del animal no depende del aporte continuo a los tejidos', color: 'red' }
-      ],
-      tutor: 'Relacioná reservas (grasa, glucógeno) con supervivencia durante el ayuno.',
-      explanation: 'El texto explica la lógica de almacenes corporales y la necesidad de aporte continuo de nutrientes para la vida celular.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Ciclos y tipos de respiración',
-      instruction: 'Selecciona enunciados correctos según el sistema respiratorio descrito.',
-      items: [
-        { text: 'La inspiración en reposo es un proceso activo con contracción del diafragma e intercostales', correct: true },
-        { text: 'La espiración en reposo es mayormente pasiva', correct: true },
-        { text: 'La espiración activa puede aparecer en ejercicio o patología respiratoria', correct: true },
-        { text: 'La frecuencia respiratoria es igual en todas las especies y no depende de la edad', correct: false }
-      ],
-      tutor: 'Diferenciá bien qué parte del ciclo requiere trabajo muscular extra.',
-      explanation: 'El manual detalla inspiración, espiración, respiración costal/abdominal y factores que modifican la frecuencia respiratoria.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Genital',
-      title: 'Funciones del aparato genital',
-      instruction: 'Marca en verde las asociaciones correctas.',
-      items: [
-        { text: 'Los testículos producen espermatozoides y hormonas masculinas', color: 'green' },
-        { text: 'Los conductos genitales solo producen hormonas', color: 'red' },
-        { text: 'Las glándulas accesorias complementan la composición del esperma', color: 'green' },
-        { text: 'El pene deposita el semen en el aparato genital de la hembra', color: 'green' }
-      ],
-      tutor: 'Conectá cada estructura con su rol en reproducción.',
-      explanation: 'La descripción del aparato genital masculino asigna funciones excretoras y endocrinas a testículos y de conducción y complemento a los demás componentes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Urinario',
-      title: 'Nefrona y formación de orina',
-      instruction: 'Selecciona afirmaciones correctas sobre la nefrona.',
-      items: [
-        { text: 'La nefrona es la unidad funcional del riñón', correct: true },
-        { text: 'Incluye un glomérulo donde se filtra el plasma', correct: true },
-        { text: 'El sistema tubular convierte el filtrado en orina', correct: true },
-        { text: 'La nefrona solo almacena orina sin modificarla', correct: false }
-      ],
-      tutor: 'Seguí el recorrido: filtrado glomerular → túbulo proximal → Asa de Henle → porción distal.',
-      explanation: 'El manual describe componentes de la nefrona y cómo el filtrado se transforma en orina camino a la pelvis renal.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Circulación',
-      title: 'Circuitos circulatorios',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'La circulación menor lleva sangre del corazón a los pulmones y de vuelta', color: 'green' },
-        { text: 'La circulación mayor lleva sangre oxigenada a todos los tejidos', color: 'green' },
-        { text: 'Aproximadamente 84% de la sangre está en la circulación mayor', color: 'green' },
-        { text: 'El corazón contiene cerca del 50% de la sangre en reposo', color: 'red' }
-      ],
-      tutor: 'Visualizá siempre ambos circuitos como lazos conectados por el corazón.',
-      explanation: 'El sistema vascular se describe como dos circuitos, con distribución porcentual de la sangre entre ellos y el corazón.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Sist. nervioso',
-      title: 'Divisiones del sistema nervioso',
-      instruction: 'Selecciona divisiones del sistema nervioso mencionadas en el texto.',
-      items: [
-        { text: 'Sistema nervioso central (SNC)', correct: true },
-        { text: 'Sistema nervioso periférico (SNP)', correct: true },
-        { text: 'Sistema nervioso autónomo (SNA)', correct: true },
-        { text: 'Sistema nervioso “digestivo” como sistema independiente', correct: false }
-      ],
-      tutor: 'Asociá cada división con sus estructuras (encéfalo, médula, pares craneales, nervios viscerales).',
-      explanation: 'El manual divide el sistema nervioso en SNC, SNP y SNA, asignando a este último la regulación de estructuras viscerales involuntarias.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Regiones',
-      title: 'Términos de posición en cuadrúpedos',
-      instruction: 'Marca en verde las definiciones correctas.',
-      items: [
-        { text: 'Dorsal: estructuras del lomo, cabeza y cola', color: 'green' },
-        { text: 'Ventral: estructuras del vientre', color: 'green' },
-        { text: 'Craneal: hacia la cabeza; caudal: hacia la cola', color: 'green' },
-        { text: 'Medial: más cerca del plano medio que divide el cuerpo en dos mitades', color: 'green' }
-      ],
-      tutor: 'Imaginá el plano medio y orientá el resto de términos a partir de él.',
-      explanation: 'La unidad de regiones anatómicas define términos como dorsal, ventral, craneal, caudal, medial y lateral.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Tejidos',
-      title: 'Tipos de tejido y funciones',
-      instruction: 'Selecciona correspondencias correctas.',
-      items: [
-        { text: 'Tejido muscular: capacidad de contracción', correct: true },
-        { text: 'Tejido epitelial: recubre superficies y cavidades', correct: true },
-        { text: 'Tejido nervioso: capacidad de conducción', correct: true },
-        { text: 'Tejido conectivo: conecta o separa estructuras', correct: true }
-      ],
-      tutor: 'Tomá cada tipo de tejido como “material básico” de diferentes órganos.',
-      explanation: 'El texto lista tejido muscular, epitelial, nervioso, conectivo y líquidos corporales, con sus funciones principales.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Digestivo',
-      title: 'Trastorno digestivo y motilidad',
-      instruction: 'Un perro presenta vómitos y retraso en el vaciamiento gástrico. Explica cómo la motilidad gástrica normal participa en el almacenamiento y mezcla del alimento y qué podría alterarse en este caso.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('almacen') || v.includes('recepci') || v.includes('proximal')) &&
-          (v.includes('mezcl') || v.includes('distal') || v.includes('jugo')) &&
-          (v.includes('motil') || v.includes('movim') || v.includes('vaciam'))
-        );
-      },
-      tutor: 'Incluí zona proximal (almacenamiento) y distal (mezcla con jugo gástrico).',
-      explanation: 'El manual describe funciones de la zona proximal y distal del estómago y su papel en motilidad y vaciamiento.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Ayuno',
-      title: 'Animal en ayuno prolongado',
-      instruction: 'Un animal lleva varias horas de ayuno. Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Depende de depósitos corporales de nutrientes para sostener funciones', color: 'green' },
-        { text: 'Si se interrumpe repentinamente el aporte, puede haber muerte celular', color: 'green' },
-        { text: 'El organismo no necesita suministro continuo a los tejidos', color: 'red' },
-        { text: 'Los depósitos se reconstituyen con la siguiente ingesta de alimento', color: 'green' }
-      ],
-      tutor: 'Pensá en depósitos como “buffer” entre comidas.',
-      explanation: 'El texto explica cómo depósitos se recargan con la ingesta y sostienen el aporte entre comidas.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Cambios en frecuencia respiratoria',
-      instruction: 'Selecciona factores que, según el texto, pueden modificar la frecuencia respiratoria en animales domésticos.',
-      items: [
-        { text: 'Especie y talla', correct: true },
-        { text: 'Edad', correct: true },
-        { text: 'Temperatura ambiental', correct: true },
-        { text: 'Ejercicio y gestación', correct: true }
-      ],
-      tutor: 'Recordá que la frecuencia respiratoria no es un número fijo para todos.',
-      explanation: 'El sistema respiratorio se describe con énfasis en las variaciones de frecuencia respiratoria según especie y condiciones.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Genital',
-      title: 'Evaluación de aparato genital femenino',
-      instruction: 'En una revisión reproductiva, marca en verde lo que debe considerarse según el manual.',
-      items: [
-        { text: 'Estructura y función de ovarios como gónadas hormonales y germinales', color: 'green' },
-        { text: 'Trayecto de los oviductos entre ovarios y útero', color: 'green' },
-        { text: 'Cuernos uterinos, cuerpo y cérvix como partes del útero', color: 'green' },
-        { text: 'Ignorar variaciones de tamaño y forma entre especies', color: 'red' }
-      ],
-      tutor: 'Recorré la anatomía desde ovarios hasta vulva.',
-      explanation: 'El aparato genital femenino se detalla desde ovarios y oviductos hasta útero, vagina y vulva, destacando variaciones por especie.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Urinario',
-      title: 'Caso de insuficiencia renal',
-      instruction: 'Ante sospecha de insuficiencia renal, selecciona funciones que podrían estar comprometidas.',
-      items: [
-        { text: 'Mantenimiento de la concentración de solutos', correct: true },
-        { text: 'Regulación del equilibrio ácido-base', correct: true },
-        { text: 'Eliminación de productos finales del metabolismo', correct: true },
-        { text: 'Secreción de sustancias reguladoras como eritropoyetina', correct: true }
-      ],
-      tutor: 'Pensá en riñón como excretor y órgano endocrino a la vez.',
-      explanation: 'La unidad de sistema urinario incluye funciones excretoras y de secreción de sustancias reguladoras.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Circulación',
-      title: 'Interpretación de circulación menor y mayor',
-      instruction: 'En una cardiopatía, marcá en verde afirmaciones correctas sobre los circuitos.',
-      items: [
-        { text: 'La circulación menor lleva sangre desoxigenada a pulmones y vuelve oxigenada', color: 'green' },
-        { text: 'La circulación mayor reparte sangre oxigenada a tejidos', color: 'green' },
-        { text: 'Ambos circuitos dependen de la acción de bomba del corazón', color: 'green' },
-        { text: 'Solo la circulación menor es relevante en mamíferos', color: 'red' }
-      ],
-      tutor: 'Visualizá siempre lado derecho vs izquierdo del corazón.',
-      explanation: 'El texto describe la circulación menor (pulmonar) y mayor (sistémica) y su relación con el corazón.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Sist. nervioso',
-      title: 'Funciones del sistema nervioso',
-      instruction: 'Selecciona funciones del sistema nervioso según el manual.',
-      items: [
-        { text: 'Integrar estímulo-respuesta entre ambiente y organismo', correct: true },
-        { text: 'Coordinar sistemas corporales', correct: true },
-        { text: 'Controlar sistema endócrino e inmunológico', correct: true },
-        { text: 'Regir órganos de los sentidos', correct: true }
-      ],
-      tutor: 'Pensá el sistema nervioso como “central de coordinación”.',
-      explanation: 'La unidad de sistema nervioso enumera integración, coordinación y relación con sistemas endócrino e inmunitario.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Regiones',
-      title: 'Uso clínico de términos de posición',
-      instruction: 'En una descripción de lesión, marca en verde el uso correcto de términos.',
-      items: [
-        { text: 'Describir una herida en región dorsal del cuello de un perro', color: 'green' },
-        { text: 'Llamar “ventral” a una estructura sobre el lomo', color: 'red' },
-        { text: 'Hablar de la cara lateral del muslo', color: 'green' },
-        { text: 'Confundir craneal con caudal en miembros', color: 'red' }
-      ],
-      tutor: 'El lenguaje anatómico preciso evita confusiones en clínica.',
-      explanation: 'La unidad de regiones anatómicas enfatiza términos posicionales para describir estructuras y lesiones.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Piel',
-      title: 'Funciones de la piel y anexos',
-      instruction: 'Selecciona enunciados correctos sobre la piel.',
-      items: [
-        { text: 'Protege contra lesiones externas', correct: true },
-        { text: 'Participa en control de temperatura', correct: true },
-        { text: 'Permite reacción a estímulos gracias a terminaciones nerviosas', correct: true },
-        { text: 'Es igual de gruesa y flexible en todas las zonas del cuerpo', correct: false }
-      ],
-      tutor: 'Observá cómo grosor, pliegues y anexos varían según región y especie.',
-      explanation: 'La sección sobre piel describe funciones protectoras, termorregulación y variaciones de grosor y flexibilidad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Fascia y grasa',
-      title: 'Relevancia clínica de fascia y grasa',
-      instruction: 'En una cirugía, marca en verde enunciados correctos.',
-      items: [
-        { text: 'La fascia superficial permite el deslizamiento entre estructuras', color: 'green' },
-        { text: 'La fascia profunda es fibrosa, gruesa e importante para suturas', color: 'green' },
-        { text: 'Los depósitos de grasa no tienen implicancia en contorno ni reserva energética', color: 'red' },
-        { text: 'La grasa parda tiene funciones especiales en fetos, neonatos y animales que hibernan', color: 'green' }
-      ],
-      tutor: 'Tené presente cómo se comportan líquidos, infecciones y suturas en cada plano.',
-      explanation: 'El manual desarrolla fascia superficial y profunda, depósitos de grasa y grasa parda con implicancias clínicas.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Repaso',
-      title: 'Repaso de sistemas',
-      instruction: 'Selecciona los sistemas correctamente asociados con su función principal.',
-      items: [
-        { text: 'Digestivo: obtención y absorción de nutrientes', correct: true },
-        { text: 'Respiratorio: intercambio de gases O2/CO2', correct: true },
-        { text: 'Urinario: eliminación de productos de desecho y regulación del medio interno', correct: true },
-        { text: 'Circulatorio: distribución de sangre a todos los tejidos', correct: true }
-      ],
-      tutor: 'Usá esta actividad como cierre rápido de los sistemas troncales.',
-      explanation: 'El contenido del manual recorre la función principal de cada sistema anatómico descrito.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Orientación',
-      title: 'Aplicar términos de posición',
-      instruction: 'Marca en verde descripciones anatómicas bien formuladas.',
-      items: [
-        { text: '“Lesión en cara ventral del abdomen”', color: 'green' },
-        { text: '“Nódulo en región dorsal del tórax”', color: 'green' },
-        { text: '“Fractura en región craneal de la cabeza”', color: 'green' },
-        { text: '“Herida en aspecto caudal del hocico”', color: 'red' }
-      ],
-      tutor: 'Revisá siempre si el término coincide con la zona anatómica.',
-      explanation: 'La unidad de regiones aporta la terminología necesaria para describir correctamente hallazgos clínicos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Digestivo',
-      title: 'Camino del bolo alimenticio',
-      instruction: 'Selecciona pasos correctos en el recorrido del bolo según el texto.',
-      items: [
-        { text: 'Boca: aprehensión, masticación e insalivación', correct: true },
-        { text: 'Faringe y esófago: impulsan el bolo hacia el estómago', correct: true },
-        { text: 'Estómago: mezcla con jugo gástrico y almacena temporalmente', correct: true },
-        { text: 'Intestino delgado: digestión y absorción principales', correct: true }
-      ],
-      tutor: 'Pensá este recorrido cuando analices síntomas digestivos.',
-      explanation: 'El manual describe el tránsito del bolo y las funciones específicas de cada tramo del tubo digestivo.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Respiratorio',
-      title: 'Reconocer patrón respiratorio',
-      instruction: 'Marca en verde patrones coherentes con respiración costal o abdominal.',
-      items: [
-        { text: 'Respiración costal: mayor movimiento de costillas e intercostales', color: 'green' },
-        { text: 'Respiración abdominal: predominio de músculos abdominales en inspiración', color: 'green' },
-        { text: 'Ambas se observan igual y no se distinguen en la práctica', color: 'red' },
-        { text: 'La respiración costal sólo existe en humanos', color: 'red' }
-      ],
-      tutor: 'Observá qué parte del cuerpo se mueve más en cada animal.',
-      explanation: 'La unidad de sistema respiratorio diferencia respiración costal y abdominal según músculos predominantes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Genital',
-      title: 'Checklist genital masculino',
-      instruction: 'Selecciona preguntas que deberías hacerte al revisar el aparato genital del macho.',
-      items: [
-        { text: '¿Se palpan correctamente ambos testículos?', correct: true },
-        { text: '¿Hay alteraciones en conductos o glándulas accesorias?', correct: true },
-        { text: '¿El pene puede exteriorizarse con normalidad?', correct: true },
-        { text: '¿Las estructuras coinciden con lo esperado para la especie?', correct: true }
-      ],
-      tutor: 'Usá la anatomía como guía para tu exploración clínica.',
-      explanation: 'El manual presenta los componentes del aparato genital masculino como referencia para la evaluación física.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Urinario',
-      title: 'Seguimiento de la orina',
-      instruction: 'Marca en verde la secuencia correcta desde la nefrona hasta la expulsión.',
-      items: [
-        { text: 'Glomérulo → túbulos → pelvis renal → uréter → vejiga → uretra', color: 'green' },
-        { text: 'Pelvis renal → uretra → vejiga', color: 'red' },
-        { text: 'Vejiga → uretra → exterior', color: 'green' },
-        { text: 'Nefrona → intestino delgado', color: 'red' }
-      ],
-      tutor: 'Trazá siempre el camino completo de la orina antes de interpretar síntomas.',
-      explanation: 'El sistema urinario se presenta desde la nefrona hasta el transporte de orina a vejiga y luego al exterior.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Circulatorio',
-      title: 'Componentes básicos del corazón',
-      instruction: 'Selecciona estructuras cardíacas principales descritas en el manual.',
-      items: [
-        { text: 'Aurículas', correct: true },
-        { text: 'Ventrículos', correct: true },
-        { text: 'Válvulas entre aurículas y ventrículos', correct: true },
-        { text: 'Grandes troncos arteriales que salen de los ventrículos', correct: true }
-      ],
-      tutor: 'Imaginá el corazón como una bomba de cuatro cavidades.',
-      explanation: 'El texto describe el corazón con dos aurículas, dos ventrículos, válvulas y troncos arteriales para ambos circuitos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'SNC / SNP',
-      title: 'Ubicar componentes nerviosos',
-      instruction: 'Marca en verde asignaciones correctas.',
-      items: [
-        { text: 'Encéfalo: dentro del cráneo, parte del SNC', color: 'green' },
-        { text: 'Médula espinal: dentro de la columna vertebral, parte del SNC', color: 'green' },
-        { text: 'Pares craneales y nervios espinales: parte del SNP', color: 'green' },
-        { text: 'SNA: regula vísceras autónomas', color: 'green' }
-      ],
-      tutor: 'Separá en tu mente “centro” (SNC) y “cables” (SNP/SNA).',
-      explanation: 'La unidad de sistema nervioso diferencia SNC, SNP y SNA y su relación con vísceras.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Piel y fascia',
-      title: 'Planos de disección práctica',
-      instruction: 'Selecciona planos de tejido que reconocerías en una disección básica.',
-      items: [
-        { text: 'Piel (epidermis + dermis)', correct: true },
-        { text: 'Fascia superficial subcutánea', correct: true },
-        { text: 'Fascia profunda unida a prominencias óseas', correct: true },
-        { text: 'Depósitos de grasa subcutánea', correct: true }
-      ],
-      tutor: 'Pensá en capas: piel → fascia superficial → grasa → fascia profunda → músculo.',
-      explanation: 'El texto detalla capas de piel, fascia y grasa, así como su importancia en disección y cirugía.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Sentido integral de la anatomía',
-      instruction: 'Marca en verde ideas que recogen el espíritu del módulo.',
-      items: [
-        { text: 'La anatomía organiza el conocimiento del cuerpo por sistemas y regiones', color: 'green' },
-        { text: 'Es base para comprender funciones y patologías en clínica veterinaria', color: 'green' },
-        { text: 'Es independiente y poco útil para la práctica profesional', color: 'red' },
-        { text: 'Integra niveles desde lo macroscópico hasta lo ultraestructural', color: 'green' }
-      ],
-      tutor: 'Usá la anatomía como mapa permanente cuando estudies otras disciplinas.',
-      explanation: 'La estructura del manual muestra una progresión por sistemas y regiones, conectando anatomía con función y clínica.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos biológicos',
+                    title: 'definición de anatomía',
+                    instruction: 'define qué es la anatomía veterinaria y qué aspectos del cuerpo animal analiza.',
+                    tutor: 'piensa en la etimología griega y en el método tradicional de estudio de las estructuras corporales.',
+                    explanation: 'es la rama del conocimiento relacionada con la forma, disposición y estructura de los órganos del cuerpo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['rama', 'forma', 'organo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'taxonomía animal',
+                    title: 'clasificación del reino animal',
+                    instruction: 'relata las características principales que definen a los seres del reino animal y su relación con el medio.',
+                    tutor: 'considera el tipo de alimentación y el uso de los movimientos para interactuar con el exterior.',
+                    explanation: 'estos seres se alimentan de plantas o animales y se relacionan mediante el movimiento y los sentidos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['planta', 'animal', 'sentido'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'especialidades científicas',
+                    title: 'áreas de la anatomía',
+                    instruction: 'identifica las diferentes ramas especializadas en las que se divide el estudio anatómico.',
+                    items: [
+                        { text: 'Anatomía macroscópica', correct: true },
+                        { text: 'Anatomía microscópica', correct: true },
+                        { text: 'Anatomía comparada', correct: true },
+                        { text: 'Anatomía especial', correct: true },
+                        { text: 'Anatomía cuántica', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las disciplinas que analizan desde estructuras visibles hasta similitudes entre diversas especies.',
+                    explanation: 'la anatomía macroscópica, microscópica y comparada permiten analizar integralmente las estructuras y diferencias entre especies.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sistema de soporte',
+                    title: 'funciones del esqueleto',
+                    instruction: 'resume las funciones primordiales que cumple el armazón duro del cuerpo animal.',
+                    tutor: 'reflexiona sobre el papel de los huesos en la locomoción y en el resguardo de órganos internos.',
+                    explanation: 'el esqueleto proporciona el sistema de palancas, permite proteger partes blandas y oficiar de soporte.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['palanca', 'proteger', 'soporte'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'fisiología renal',
+                    title: 'la unidad funcional del riñón',
+                    instruction: 'Completar la frase:<br><br>la unidad funcional del riñón es la ______ que consta de un ______ y un sistema ______.',
+                    blanks: ['nefrona', 'glomérulo', 'tubular'],
+                    tutor: 'busca el nombre de la estructura encargada de filtrar el plasma y convertirlo en orina.',
+                    explanation: 'la nefrona es la unidad funcional del riñón donde el glomérulo y el sistema tubular producen orina.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dinámica de fluidos',
+                    title: 'función de la circulación',
+                    instruction: 'explica el objetivo principal del sistema circulatorio en relación con las necesidades de los tejidos.',
+                    tutor: 'asocia el transporte de sustancias con el mantenimiento de condiciones óptimas para la unidad básica de vida.',
+                    explanation: 'el sistema busca satisfacer las necesidades de los tejidos para el óptimo desarrollo de la célula.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['satisfacer', 'tejido', 'celula'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'tejido contráctil',
+                    title: 'variedades musculares',
+                    instruction: 'selecciona los tipos de tejido muscular presentes en el organismo de los cuadrúpedos.',
+                    items: [
+                        { text: 'Músculo esquelético', correct: true },
+                        { text: 'Músculo cardíaco', correct: true },
+                        { text: 'Músculo visceral', correct: true },
+                        { text: 'Músculo óseo', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'diferencia entre los músculos destinados al consumo, el del corazón y el de los órganos internos.',
+                    explanation: 'existen variedades como el músculo esquelético, el cardíaco y el visceral según su función y localización.'
+                },
+                {
+                    type: 'text',
+                    badge: 'comunicación celular',
+                    title: 'mecanismo de la sinapsis',
+                    instruction: 'detalla cómo ocurre la transmisión de información entre neuronas mediante procesos químicos.',
+                    tutor: 'piensa en las sustancias que se liberan en la hendidura sináptica para contactar con otra célula.',
+                    explanation: 'los neurotransmisores contienen la información química que es reconocida por los receptores en la membrana celular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['neurotransmisor', 'informacion', 'receptor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'anatomía cardíaca',
+                    title: 'estructura del corazón',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El corazón está constituido por cuatro cámaras.', color: 'green' },
+                        { text: 'Las aurículas se ubican ventralmente en la base.', color: 'red' },
+                        { text: 'El lado izquierdo proyecta la sangre hacia la aorta.', color: 'green' },
+                        { text: 'El ventrículo derecho recibe sangre oxigenada.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'localiza la posición de las cámaras y el destino de la sangre según el lado del órgano.',
+                    explanation: 'el corazón posee cuatro cámaras con aurículas dorsales y proyecta la sangre oxigenada mediante la aorta.'
+                },
+                {
+                    type: 'text',
+                    badge: 'sentidos especiales',
+                    title: 'funciones del oído',
+                    instruction: 'puntualiza las dos funciones fundamentales que desempeña el órgano vestíbulo-coclear.',
+                    tutor: 'recuerda que este órgano procesa tanto ondas sonoras como la actitud de la cabeza respecto a la gravedad.',
+                    explanation: 'el órgano permite la audición y otorga el equilibrio transformando los estímulos mecánicos en impulsos nerviosos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['audicion', 'equilibrio', 'estimulo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'patología del movimiento',
+                    title: 'riesgos de la atrofia muscular',
+                    instruction: 'analiza por qué la regularidad en el uso de los músculos es vital para prevenir enfermedades.',
+                    tutor: 'considera las consecuencias de la inactividad sobre el tejido muscular y su relación con el sistema nervioso.',
+                    explanation: 'la regularidad en el ejercicio evita la atrofia manteniendo la integridad funcional del sistema muscular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['regularidad', 'evita', 'atrofia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'urgencias urinarias',
+                    title: 'riesgo de ruptura en la vejiga',
+                    instruction: 'explica las consecuencias de una distención excesiva de las paredes vesicales en animales entrenados.',
+                    tutor: 'reflexiona sobre qué sucede con el grosor de las paredes cuando la urgencia por eliminar orina es ignorada.',
+                    explanation: 'una gran distención provoca que la pared se afina notablemente conllevando el riesgo de una ruptura.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['distencion', 'afina', 'ruptura'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'salud ambiental',
+                    title: 'contaminantes del aire',
+                    instruction: 'identifica los elementos presentes en el aire que pueden dañar partes delicadas del sistema respiratorio.',
+                    items: [
+                        { text: 'Partículas de polvo', correct: true },
+                        { text: 'Alérgenos', correct: true },
+                        { text: 'Sustancias químicas irritantes', correct: true },
+                        { text: 'Oxígeno puro', correct: false },
+                        { text: 'Humo del tabaco', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los agentes externos que provocan trastornos comunes en los pulmones del animal.',
+                    explanation: 'el polvo, los alérgenos y el humo dañan el sistema provocando trastornos respiratorios muy frecuentes.'
+                },
+                {
+                    type: 'text',
+                    badge: 'protección orgánica',
+                    title: 'peligro de la grasa renal',
+                    instruction: 'detalla la función de la capa de grasa que recubre los riñones y qué sucede si esta se ve comprometida.',
+                    tutor: 'piensa en la vulnerabilidad de estos órganos ante movimientos bruscos o distorsiones externas.',
+                    explanation: 'la cantidad de grasa que recubre el riñón lo protege eficazmente de presiones y distorsiones.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['grasa', 'protege', 'presion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'complicaciones obstétricas',
+                    title: 'impedimentos en el parto',
+                    instruction: 'Completar la frase:<br><br>el parto se dificulta por impedimentos del ______ y de los tejidos ______, especialmente en animales ______.',
+                    blanks: ['esqueleto', 'blandos', 'grandes'],
+                    tutor: 'considera cómo el tamaño del feto en relación con el canal de salida influye en el proceso.',
+                    explanation: 'el esqueleto y tejidos blandos dificultan el parto en animales grandes si el feto no avanza.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología del celo',
+                    title: 'desincronización de la receptividad sexual',
+                    instruction: 'juzga la diferencia entre la receptividad sexual de los primates elevados frente a otros mamíferos.',
+                    tutor: 'observa si el deseo sexual está ligado obligatoriamente a la fase de producción de óvulos.',
+                    explanation: 'en primates elevados la receptividad es continua y no está ligada estrictamente a la ovulación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ovulacion', 'receptividad', 'continua'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'fallas en la visión',
+                    title: 'impacto del albinismo ocular',
+                    instruction: 'selecciona las consecuencias visuales y estructurales de la falta de pigmento en el iris de animales albinos.',
+                    items: [
+                        { text: 'Ojos de color rojo', correct: true },
+                        { text: 'Falta de pigmento', correct: true },
+                        { text: 'Visión nocturna mejorada', correct: false },
+                        { text: 'Capilares visibles', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica por qué los ojos aparecen de un color específico cuando la sangre de los capilares no está tapada.',
+                    explanation: 'la falta de pigmento permite ver los capilares haciendo que los ojos aparezcan de color rojo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'supervivencia sensorial',
+                    title: 'importancia del olfato',
+                    instruction: 'explica cómo la pérdida del sentido del olfato comprometería la supervivencia de un animal salvaje.',
+                    tutor: 'visualiza la necesidad de identificar presas, crías y límites geográficos en la naturaleza.',
+                    explanation: 'perder el olfato impide seguir un rastro, reconocer crías o identificar la extensión del territorio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['rastro', 'reconocer', 'territorio'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'cardiología comparada',
+                    title: 'tamaño y rendimiento del corazón',
+                    instruction: 'Marca afirmaciones correctas',
+                    items: [
+                        { text: 'El corazón es proporcionalmente más grande en especies pequeñas.', color: 'green' },
+                        { text: 'El peso cardíaco constituye el 5% del peso corporal total.', color: 'red' },
+                        { text: 'Animales atletas como galgos tienen corazones más grandes.', color: 'green' },
+                        { text: 'La forma del corazón es esférica perfecta en todos los mamíferos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia el tamaño relativo del órgano con la demanda metabólica y el nivel de actividad física del animal.',
+                    explanation: 'el corazón es más grande en especies pequeñas o atletas representando el 0,75% del peso.'
+                },
+                {
+                    type: 'text',
+                    badge: 'integridad esquelética',
+                    title: 'riesgos de la deficiencia mineral',
+                    instruction: 'puntualiza cómo la dieta y el ejercicio influyen en la prevención de trastornos óseos.',
+                    tutor: 'asocia el consumo de un mineral específico y el movimiento con la fortaleza de las articulaciones.',
+                    explanation: 'una dieta con calcio y ejercicio moderado reduce el riesgo de sufrir trastornos óseos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['calcio', 'ejercicio', 'reduce'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'consulta clínica',
+                    title: 'estimación de parto en caninos',
+                    instruction: 'describe un escenario donde se debe calcular la fecha probable de parto de una perra tras su cruza.',
+                    tutor: 'utiliza la tabla de periodos para determinar el rango de tiempo necesario para el desarrollo fetal.',
+                    explanation: 'el periodo de gestación en el perro dura entre 58 y 62 días según los registros.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['gestacion', 'perro', 'dias'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'termorregulación en campo',
+                    title: 'respuesta muscular al frío',
+                    instruction: 'Marca afirmaciones correctas sobre un animal expuesto a bajas temperaturas.',
+                    items: [
+                        { text: 'El temblor involuntario genera calor para el cuerpo.', color: 'green' },
+                        { text: 'Las glándulas sudoríparas aumentan su secreción al sentir frío.', color: 'red' },
+                        { text: 'La contracción muscular es el mecanismo para producir calor.', color: 'green' },
+                        { text: 'La fascia superficial impide totalmente la pérdida de temperatura.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica la función metabólica accesoria del sistema muscular ante estímulos térmicos ambientales.',
+                    explanation: 'el temblor genera calor mediante la contracción muscular involuntaria para proteger al organismo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'detección de amenazas',
+                    title: 'focalización de sonidos en perros',
+                    instruction: 'relata cómo un perro utiliza sus orejas para detectar a un depredador lejano según su anatomía.',
+                    tutor: 'observa la movilidad de las estructuras del oído externo y su forma característica.',
+                    explanation: 'el pabellón auricular puede moverse independientemente para focalizar la fuente de cada sonido.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['pabellon', 'independientemente', 'sonido'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'comportamiento reproductivo',
+                    title: 'signos del estro',
+                    instruction: 'una gata se encuentra en periodo de "celo". Identifica los cambios que se presentan en este escenario.',
+                    items: [
+                        { text: 'Excitabilidad general', correct: true },
+                        { text: 'Aceptación del macho', correct: true },
+                        { text: 'Ovulación inminente', correct: true },
+                        { text: 'Agresividad total permanente', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las variaciones de conducta y fisiología que caracterizan la fase de receptividad sexual.',
+                    explanation: 'el estro implica excitabilidad y aceptación del macho coincidiendo con el momento de la ovulación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'óptica animal',
+                    title: 'la refracción en la córnea',
+                    instruction: 'explica qué sucede cuando la luz atraviesa la córnea de un gato para que este pueda ver un objeto.',
+                    tutor: 'asocia la función de curvar los rayos luminosos con la capacidad de enfocar imágenes pequeñas.',
+                    explanation: 'la córnea permite la refracción de la luz para que la imagen se enfoque sobre la retina.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['luz', 'refraccion', 'retina'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'accidentes en la ingesta',
+                    title: 'protección de las vías bajas',
+                    instruction: 'Marca afirmaciones correctas sobre el proceso de deglución.',
+                    items: [
+                        { text: 'La epiglotis se inclina para cubrir la entrada laríngea.', color: 'green' },
+                        { text: 'La inspiración aumenta durante el paso del bolo alimenticio.', color: 'red' },
+                        { text: 'Los músculos faríngeos conducen los sólidos sobre la laringe.', color: 'green' },
+                        { text: 'Los líquidos nunca pueden penetrar en el árbol respiratorio.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza el mecanismo de cierre que evita que el alimento se desvíe hacia los pulmones.',
+                    explanation: 'la epiglotis cubre la laringe mientras los músculos faríngeos conducen el alimento de forma segura.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dinámica digestiva',
+                    title: 'movimientos peristálticos en el esófago',
+                    instruction: 'describe qué ocurre con el bolo alimenticio una vez que ingresa al tubo esofágico.',
+                    tutor: 'piensa en el tipo de contracciones musculares que permiten el transporte hacia el estómago.',
+                    explanation: 'se producen movimientos peristálticos y coordinados que van empujando el bolo alimenticio hacia su destino.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['coordinado', 'peristaltico', 'empujando'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'identificación de especies',
+                    title: 'periodos de incubación',
+                    instruction: 'identifica los animales que presentan un proceso de incubación externa en lugar de gestación uterina.',
+                    items: [
+                        { text: 'Gallina', correct: true },
+                        { text: 'Avestruz', correct: true },
+                        { text: 'Cocodrilo', correct: true },
+                        { text: 'Perro', correct: false },
+                        { text: 'Tortuga marina', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca en la tabla de gestación los casos donde el desarrollo ocurre fuera del cuerpo materno.',
+                    explanation: 'la gallina, el avestruz y el cocodrilo presentan periodos de incubación según los registros anatómicos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'nutrición y salud',
+                    title: 'absorción en el intestino grueso',
+                    instruction: 'relata qué sustancias se recuperan en el intestino grueso antes de la eliminación de desechos.',
+                    tutor: 'considera los elementos vitales que el cuerpo extrae del quimo antes de formar la materia fecal.',
+                    explanation: 'en este tramo se absorben agua, sodio y vitaminas del complejo B y K.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['agua', 'sodio', 'vitamina'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'sistema de alerta',
+                    title: 'el uso del olfato para rastreo',
+                    instruction: 'Marca utilidades del olfato en la vida animal salvaje.',
+                    items: [
+                        { text: 'Permite a las madres reconocer a sus crías por el olor.', color: 'green' },
+                        { text: 'Sirve para identificar la extensión del territorio propio.', color: 'green' },
+                        { text: 'Es inútil para que los herbívoros detecten depredadores.', color: 'red' },
+                        { text: 'Permite señalar una presa o perseguir su rastro.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la detección de sustancias transportadas en el aire con la supervivencia y reproducción.',
+                    explanation: 'el olfato permite reconocer crías, marcar el territorio y perseguir el rastro de una presa.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'taller de articulaciones',
+                    title: 'tipos de articulaciones sinoviales',
+                    instruction: 'selecciona las categorías en las que se clasifican las articulaciones que poseen cavidad articular y líquido.',
+                    items: [
+                        { text: 'Articulación plana', correct: true },
+                        { text: 'Articulación troclear', correct: true },
+                        { text: 'Articulación esferoidal', correct: true },
+                        { text: 'Articulación fibrosa rígida', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las siete categorías que permiten diversos grados de movimiento en los miembros.',
+                    explanation: 'se dividen en categorías como plana, troclear y esferoidal según la forma de sus superficies.'
+                },
+                {
+                    type: 'text',
+                    badge: 'obstetricia veterinaria',
+                    title: 'cálculo de gestación por especie',
+                    instruction: 'explica el procedimiento para determinar el tiempo de gestación de un elefante africano frente a un conejo.',
+                    tutor: 'contrasta los valores numéricos de la tabla de gestación para ver la disparidad entre especies.',
+                    explanation: 'según la tabla, el elefante requiere 660 días mostrando una gran diferencia con el conejo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['tabla', 'dias', 'diferencia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'arquitectura cardíaca',
+                    title: 'capas histológicas del corazón',
+                    instruction: 'Completar la frase:<br><br>el corazón está recubierto por ______ capas que lo ______, le dan ______ y consistencia.',
+                    blanks: ['cuatro', 'protegen', 'forma'],
+                    tutor: 'identifica cuántos tejidos envuelven al órgano central del sistema circulatorio.',
+                    explanation: 'el órgano posee cuatro capas que lo protegen y le dan forma y consistencia estructural.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'monitoreo vascular',
+                    title: 'circuitos de la sangre',
+                    instruction: 'Marca afirmaciones correctas sobre el sistema vascular sanguíneo.',
+                    items: [
+                        { text: 'El circuito menor lleva la sangre a los pulmones.', color: 'green' },
+                        { text: 'La circulación mayor distribuye sangre a todos los tejidos.', color: 'green' },
+                        { text: 'El 84% de la sangre se halla en la circulación menor.', color: 'red' },
+                        { text: 'Las venas y vénulas forman parte de la red de vasos.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'distingue entre el recorrido destinado a la oxigenación y el que nutre a todo el cuerpo.',
+                    explanation: 'la sangre recorre un circuito menor hacia pulmones y uno mayor hacia los tejidos mediante los vasos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'proceso metabólico',
+                    title: 'digestión en el intestino grueso',
+                    instruction: 'detalla el procedimiento que sigue el quimo al pasar lentamente por el tramo final del tracto digestivo.',
+                    tutor: 'piensa en los cambios de consistencia que sufre el contenido alimenticio antes de ser eliminado.',
+                    explanation: 'el quimo pasa de forma lenta asumiendo gradualmente la consistencia de heces normales.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['quimo', 'lenta', 'heces'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'anatomía respiratoria',
+                    title: 'cartílagos de la laringe',
+                    instruction: 'identifica los componentes cartilaginosos que forman la puerta de entrada a las vías respiratorias.',
+                    items: [
+                        { text: 'Tiroideo', correct: true },
+                        { text: 'Cricoides', correct: true },
+                        { text: 'Epiglótico', correct: true },
+                        { text: 'Aritenoides', correct: true },
+                        { text: 'Alveolar', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las piezas que sirven de sostén, cierran la glotis y tienen forma de anillo o de V.',
+                    explanation: 'la laringe integra los cartílagos tiroideo, cricoides y epiglótico para proteger las vías inferiores.'
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología visual',
+                    title: 'refracción y enfoque',
+                    instruction: 'explica el procedimiento mediante el cual el ojo miniaturiza lo que el animal ve para ser procesado.',
+                    tutor: 'asocia la función de dos estructuras transparentes que curvan los rayos luminosos.',
+                    explanation: 'la córnea y el cristalino curvan la luz para enfocar la imagen sobre la retina.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cornea', 'cristalino', 'retina'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'filtrado urinario',
+                    title: 'componentes de la nefrona',
+                    instruction: 'Marca las partes correctas de la unidad funcional del riñón.',
+                    items: [
+                        { text: 'El glomérulo es el sitio por donde se filtra el plasma.', color: 'green' },
+                        { text: 'El túbulo distal es el encargado de recoger el filtrado.', color: 'red' },
+                        { text: 'El Asa de Henle tiene una parte descendente y una ascendente.', color: 'green' },
+                        { text: 'La pelvis renal es la parte interna de la nefrona.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el camino del líquido desde la entrada en el glomérulo hasta la concentración de la orina.',
+                    explanation: 'el glomérulo filtra el plasma hacia la nefrona donde el Asa de Henle reabsorbe solutos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'hematología básica',
+                    title: 'diferencias entre plasma y suero',
+                    instruction: 'puntualiza la diferencia técnica entre el plasma y el suero sanguíneo según su tratamiento.',
+                    tutor: 'reflexiona sobre la presencia o ausencia de los elementos encargados de la coagulación.',
+                    explanation: 'el plasma es la porción tratada con anticoagulante por lo que conserva los factores de coagulación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['porcion', 'anticoagulante', 'factor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'clasificación neurológica',
+                    title: 'tipos de sistemas nerviosos',
+                    instruction: 'identifica los cuatro modelos de organización del sistema nervioso.',
+                    items: [
+                        { text: 'Red difusa', correct: true },
+                        { text: 'Sistema cordal', correct: true },
+                        { text: 'Sistema ganglionar', correct: true },
+                        { text: 'Sistema anular', correct: true },
+                        { text: 'Sistema óseo', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las estructuras que van desde redes simples hasta conformaciones en anillos o ganglios.',
+                    explanation: 'existen configuraciones como la red difusa y los sistemas cordal o ganglionar para integrar estímulos.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1237,10 +1192,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1293,32 +1265,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
